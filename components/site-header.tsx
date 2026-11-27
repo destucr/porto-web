@@ -12,12 +12,13 @@ const navItems = [
   { href: "/contact", label: "Contact" },
 ]
 
-// The header strip: monogram, nav, place, toggle.
+// The header strip: monogram, nav, place, toggle. It stays at the top while
+// scrolling, on a frosted background, so navigation is always one tap away.
 // Time renders client-side; nothing here fetches or can fail.
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-border">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-md backdrop-saturate-150">
       <div className="wrap h-14 flex items-center justify-between gap-4">
         <Link
           href="/"
@@ -49,7 +50,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-muted-foreground hover:text-foreground nav-link"
+              className="text-muted-foreground hover:text-foreground nav-link py-3 sm:py-0"
             >
               {item.label}
             </Link>

@@ -1,18 +1,21 @@
 import Image from "next/image"
+import { HeroHeadline } from "@/components/hero-headline"
 
 export function HeroSection() {
   return (
     <section className="pt-10 md:pt-14">
-      <p className="reveal font-serif text-[1.375rem] font-semibold tracking-tight" style={{ animationDelay: "0ms" }}>
-        Destu Cikal, iOS Developer
+      <p className="reveal meta mb-3" style={{ animationDelay: "0ms" }}>
+        Destu Cikal
       </p>
-      <h1
-        className="reveal font-serif text-[clamp(1.75rem,4.5vw,2.5rem)] leading-[1.12] font-medium tracking-[-0.015em] text-balance"
-        style={{ animationDelay: "40ms" }}
-      >
-        I build iOS apps for <span className="marker">everyday life</span>.
-      </h1>
-      <p className="reveal mt-6 max-w-[38rem] text-[1.125rem] leading-[1.7]" style={{ animationDelay: "80ms" }}>
+      <HeroHeadline
+        goals={[
+          { text: "anyone to open it." },
+          { text: "it profitable." },
+          { text: "to $10k MRR." },
+          { text: "a million users." },
+        ]}
+      />
+      <p className="reveal mt-4 max-w-[38rem] text-[1.125rem] leading-[1.75] text-foreground/85" style={{ animationDelay: "80ms" }}>
         My day job is{" "}
         <Image
           src="/images/tring-icon.webp"
@@ -28,9 +31,9 @@ export function HeroSection() {
           rel="noopener noreferrer"
           className="essay-link text-foreground"
         >
-          Tring! by Pegadaian
-        </a>, the mobile app of Pegadaian, Indonesia&apos;s state owned financial company, known
-        for gold investment and pawn loans.
+          Tring!
+        </a>
+        , the app of Pegadaian, Indonesia&apos;s state-owned gold and pawn company.
       </p>
     </section>
   )

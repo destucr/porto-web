@@ -324,3 +324,346 @@
 .text-balance {
   text-wrap: balance;
 }
+
+/* Apple Developer Academy chip, after Apple's WWDC26 key art: a black
+   capsule, a glossy metal Apple logo lit white from below with a blue rim
+   light and an amber hotspot, soft white bloom, and lettering that runs from
+   grey to white with the last word glowing (as WW, DC, 26 do in the logo).
+   Black in both themes, as Apple's art is. It brightens once as it appears
+   ("Coming bright up") and again on hover. */
+@layer components {
+  .academy-glass {
+    position: relative;
+    display: inline-flex;
+    border: 0;
+    margin: 0;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    /* slow, springy release after the press */
+    transition: transform 700ms cubic-bezier(0.2, 1.4, 0.35, 1);
+    align-items: center;
+    gap: 0.38em;
+    padding: 0.14em 0.66em 0.14em 0.54em;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-family: var(--font-sans);
+    font-size: 0.94em;
+    font-weight: 500;
+    line-height: 1.35;
+    vertical-align: 0.02em;
+    background: #000;
+    box-shadow:
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .academy-apple {
+    height: 0.95em;
+    width: auto;
+    flex-shrink: 0;
+    transform: translateY(-0.04em);
+    /* white bloom with a cool rim and a warm side, as in the key art */
+    filter:
+      drop-shadow(0 -0.5px 0.5px rgba(150, 185, 255, 0.9))
+      drop-shadow(0 0 2px rgba(255, 255, 255, 0.75))
+      drop-shadow(0 0 6px rgba(225, 232, 255, 0.45))
+      drop-shadow(-2px 0 4px rgba(255, 170, 90, 0.35));
+    animation: academy-bright-up 1.6s ease-out both;
+    transition: filter 400ms ease;
+  }
+  /* one even silver for the whole name, like "WWDC26" under the key art */
+  .academy-glass-label {
+    background: linear-gradient(180deg, #ffffff 0%, #d9d9de 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .academy-glass {
+    box-shadow:
+      inset 0 0 0 0.75px rgba(255, 255, 255, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .academy-glass:hover .academy-apple {
+    filter:
+      drop-shadow(0 -0.5px 0.5px rgba(150, 185, 255, 1))
+      drop-shadow(0 0 3px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 0 9px rgba(225, 232, 255, 0.6))
+      drop-shadow(-2px 0 5px rgba(255, 170, 90, 0.5));
+  }
+  .academy-glass:active {
+    transform: scale(0.95);
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+  .academy-glass:focus {
+    outline: none;
+  }
+  .academy-glass:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .academy-glass > svg,
+  .academy-glass > .academy-glass-label {
+    position: relative;
+  }
+
+  /* Click: the logo flares and bounces */
+  .academy-glass.is-lit .academy-apple {
+    animation: academy-flare 2400ms linear both;
+  }
+  /* The logo lifts a little and overexposes, like the "26" in the WWDC26
+     logo, then takes its time to come back: fast up, long uneven release. */
+  @keyframes academy-flare {
+    0% {
+      transform: translateY(-0.04em) scale(1);
+      filter: brightness(1);
+      animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    14% {
+      transform: translateY(-0.1em) scale(1.12);
+      filter: brightness(1.9) drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px rgba(190, 210, 255, 0.85))
+        drop-shadow(-3px 0 7px rgba(255, 170, 90, 0.7));
+      animation-timing-function: cubic-bezier(0.35, 0, 0.1, 1);
+    }
+    100% {
+      transform: translateY(-0.04em) scale(1);
+      filter: brightness(1);
+    }
+  }
+
+  /* Click: a thin anamorphic light streak flashes out from the logo across
+     the chip, like a flare in a keynote film: opens fast, fades slowly. */
+  .academy-streak {
+    position: absolute;
+    left: 1.02em;
+    top: 50%;
+    width: 120%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    border-radius: 1px;
+    pointer-events: none;
+    transform-origin: 0 50%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(200, 220, 255, 0.85) 12%,
+      rgba(120, 170, 255, 0.5) 40%,
+      rgba(255, 175, 100, 0.25) 70%,
+      transparent 100%
+    );
+    box-shadow: 0 0 6px rgba(170, 200, 255, 0.8);
+    mix-blend-mode: screen;
+    animation: academy-streak 2200ms both;
+  }
+  .academy-streak::before {
+    /* the same streak running the other way, shorter: light leaks both sides */
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 0;
+    width: 1.6em;
+    height: 100%;
+    background: linear-gradient(270deg, rgba(255, 255, 255, 0.9), transparent);
+  }
+  @keyframes academy-streak {
+    0% {
+      transform: scaleX(0);
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+    9% {
+      opacity: 1;
+    }
+    22% {
+      transform: scaleX(1);
+      opacity: 0.95;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    100% {
+      transform: scaleX(1.05);
+      opacity: 0;
+    }
+  }
+
+  /* Click: a band of light sweeps across the chip, kept inside its shape */
+  .academy-sweep-clip {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .academy-sweep {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(
+      100deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.05) 30%,
+      rgba(255, 255, 255, 0.45) 50%,
+      rgba(255, 255, 255, 0.05) 70%,
+      transparent 100%
+    );
+    mix-blend-mode: screen;
+    animation: academy-sweep 1700ms cubic-bezier(0.5, 0, 0.15, 1) 650ms both;
+  }
+  @keyframes academy-sweep {
+    from {
+      transform: translateX(-110%);
+    }
+    to {
+      transform: translateX(260%);
+    }
+  }
+
+  @keyframes academy-bright-up {
+    from {
+      opacity: 0.35;
+      filter: brightness(0.5);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .academy-apple {
+      animation: none;
+    }
+    /* keep only a brief brightening, no movement */
+    .academy-glass.is-lit .academy-apple {
+      animation: academy-bright-up 600ms ease-out both;
+    }
+    .academy-streak,
+    .academy-sweep {
+      display: none;
+    }
+    .academy-glass:active {
+      transform: none;
+    }
+  }
+}
+
+/* Hero headline goal ticker (components/hero-headline.tsx) */
+@layer components {
+  /* Two lines tall: the current goal, and the next one faded below it.
+     Anything above the current line is cut off; the bottom fades out. */
+  .goal-ticker {
+    display: block;
+    height: 2.3em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  }
+  .goal-ticker-stack {
+    display: flex;
+    flex-direction: column;
+    /* a slow, unhurried rise that settles gently */
+    transition: transform 600ms cubic-bezier(0.65, 0, 0.2, 1);
+    will-change: transform;
+  }
+  .goal-ticker-item {
+    display: block;
+    height: 1.15em;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 450ms ease;
+  }
+  .goal-ticker-item[data-distance="0"] {
+    opacity: 1;
+    transition-duration: 400ms;
+    transition-delay: 120ms;
+  }
+  .goal-ticker-item[data-distance="1"] {
+    opacity: 0.22;
+  }
+  .goal-ticker-stack.no-anim,
+  .goal-ticker-item.no-anim {
+    transition: none;
+  }
+}
+
+/* Phones: swipeable app screenshots (app/(website)/page.tsx) */
+@layer components {
+  .phone-row {
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 1.25rem;
+  }
+  .phone-row::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Phones: contact bar within thumb reach (components/mobile-contact-bar.tsx) */
+@layer components {
+  .contact-bar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom) + 0.9rem);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--background) 78%, transparent);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    transform: translate(-50%, calc(100% + 2rem));
+    opacity: 0;
+    pointer-events: none;
+    /* asymmetric: slides in slowly, leaves quickly */
+    transition:
+      transform 220ms ease-in,
+      opacity 220ms ease-in;
+  }
+  .contact-bar.is-shown {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+    transition:
+      transform 650ms cubic-bezier(0.2, 1.2, 0.3, 1),
+      opacity 400ms ease-out;
+  }
+  /* two equal choices: same size, same type, same colour */
+  .contact-bar-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 8.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 200ms ease,
+      transform 150ms ease;
+  }
+  .contact-bar-item:active {
+    transform: scale(0.96);
+    background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  }
+  .contact-bar-divider {
+    width: 1px;
+    align-self: stretch;
+    margin: 0.55rem 0;
+    background: var(--border);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-bar,
+    .contact-bar.is-shown {
+      transition: opacity 200ms linear;
+      transform: translate(-50%, 0);
+    }
+  }
+}
