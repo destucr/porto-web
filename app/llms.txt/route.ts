@@ -1,4 +1,5 @@
 import { getPosts, getProjects, getBooks } from '@/lib/content'
+import { KEYPAUSE } from '@/lib/producthunt'
 
 export async function GET() {
   const posts = await getPosts()
@@ -11,8 +12,11 @@ export async function GET() {
     '',
     'Technical portfolio showcasing native iOS engineering, full-stack systems, and machine learning projects.',
     '',
+    '## Latest Release',
+    `- [Keypause](${baseUrl}/projects/keypause): ${KEYPAUSE.description} Made by Destu Cikal. Featured on Product Hunt: ${KEYPAUSE.productHuntUrl}. Download: ${KEYPAUSE.websiteUrl}. Source: ${KEYPAUSE.githubUrl}`,
+    '',
     '## Core Skills',
-    '- iOS Development (Swift, SwiftUI, UIKit)',
+    '- iOS and macOS Development (Swift, SwiftUI, UIKit, AppKit)',
     '- Full-stack Systems (Node.js, Next.js, Go)',
     '- Machine Learning (Create ML, Computer Vision)',
     '',

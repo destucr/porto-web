@@ -1,6 +1,28 @@
 import type { NextConfig } from "next";
+import { execSync } from "node:child_process";
+import pkg from "./package.json";
+
+// Build stamp, read back at /version.json and in the X-App-Version header.
+// Not shown anywhere on the site.
+function git(cmd: string): string {
+  try {
+    return execSync(`git ${cmd}`, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+  } catch {
+    return "";
+  }
+}
+const commit = git("rev-parse --short HEAD") || "unknown";
+const dirty = git("status --porcelain") !== "";
+const APP_VERSION = `${pkg.version}+${commit}${dirty ? "-dirty" : ""}`;
+const APP_BUILT_AT = new Date().toISOString();
 
 const nextConfig: NextConfig = {
+  env: {
+    APP_VERSION,
+    APP_COMMIT: commit,
+    APP_DIRTY: String(dirty),
+    APP_BUILT_AT,
+  },
   /* config options here */
   experimental: {
     optimizePackageImports: ["lucide-react"],
@@ -10,6 +32,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-App-Version", value: APP_VERSION }],
+      },
       {
         source: "/images/:path*",
         headers: [

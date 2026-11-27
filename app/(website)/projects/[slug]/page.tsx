@@ -1,6 +1,8 @@
 import { getProject, getProjects } from "@/lib/content"
 import { notFound } from "next/navigation"
 import { Metadata } from "next"
+import { KEYPAUSE } from "@/lib/producthunt"
+import { SITE_URL, PERSON_ID } from "@/components/structured-data"
 
 export async function generateStaticParams() {
   const projects = await getProjects()
@@ -17,15 +19,70 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Not found" }
   }
 
+  const { title, description, image } = project.entry
+  const images = image ? [{ url: image, alt: title }] : []
+
   return {
-    title: project.entry.title,
-    description: project.entry.description,
+    title,
+    description,
+    alternates: { canonical: `/projects/${slug}` },
+    keywords:
+      slug === KEYPAUSE.slug
+        ? ["Keypause", "Keypause Mac", "disable Mac keyboard", "clean Mac keyboard", "keyboard lock macOS", "Product Hunt", "Destu Cikal"]
+        : undefined,
+    authors: [{ name: "Destu Cikal", url: SITE_URL }],
     openGraph: {
-      title: project.entry.title,
-      description: project.entry.description,
-      images: project.entry.image ? [project.entry.image] : [],
+      type: "article",
+      url: `/projects/${slug}`,
+      title,
+      description,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: image ? [image] : [],
     },
   }
+}
+
+// JSON-LD for a case note: the article, plus the app itself for Keypause.
+function projectJsonLd(slug: string, title: string, description: string, image?: string) {
+  const url = `${SITE_URL}/projects/${slug}`
+  const imageUrl = image ? `${SITE_URL}${image}` : undefined
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "Article",
+      "@id": `${url}#article`,
+      headline: title,
+      description,
+      url,
+      image: imageUrl,
+      author: { "@id": PERSON_ID, "@type": "Person", name: "Destu Cikal", url: SITE_URL },
+      mainEntityOfPage: url,
+    },
+  ]
+
+  if (slug === KEYPAUSE.slug) {
+    graph.push({
+      "@type": "SoftwareApplication",
+      "@id": `${url}#app`,
+      name: KEYPAUSE.name,
+      description: KEYPAUSE.description,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "macOS",
+      url: KEYPAUSE.websiteUrl,
+      downloadUrl: KEYPAUSE.websiteUrl,
+      image: imageUrl,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@id": PERSON_ID, "@type": "Person", name: "Destu Cikal", url: SITE_URL },
+      sameAs: [KEYPAUSE.githubUrl, KEYPAUSE.productHuntUrl],
+      subjectOf: { "@id": `${url}#article` },
+    })
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph }
 }
 
 import Link from "next/link"
@@ -83,8 +140,14 @@ export default async function ProjectPage({ params }: PageProps) {
       </figure>
     ) : null
 
+  const jsonLd = projectJsonLd(slug, project.title, project.description, project.image)
+
   return (
     <article className="pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SwipeNav
         prevHref={prev ? `/projects/${prev.slug}` : null}
         nextHref={next ? `/projects/${next.slug}` : null}
@@ -101,6 +164,23 @@ export default async function ProjectPage({ params }: PageProps) {
         <p className="meta tnum mt-6">
           {Array.isArray(project.tags) ? project.tags.join(" · ") : ""}
         </p>
+        {slug === KEYPAUSE.slug && (
+          <p className="meta tnum mt-6">
+            Free for Mac.{" "}
+            <a href={KEYPAUSE.websiteUrl} className="essay-link">
+              Download Keypause
+            </a>
+            {"  ·  "}Featured on{" "}
+            <a
+              href={KEYPAUSE.productHuntUrl}
+              target="_blank"
+              rel="noopener"
+              className="essay-link"
+            >
+              Product Hunt
+            </a>
+          </p>
+        )}
         {(project.githubUrl || project.appStoreUrl) && (
           <p className="meta tnum mt-6">
             {project.githubUrl && !project.articleOnly && (
