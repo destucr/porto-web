@@ -11,7 +11,35 @@ if [ -n "$(git status --porcelain)" ]; then
   echo "Warning: uncommitted changes; deploying as $commit"
 fi
 
+# A running `next dev` writes into .next while the build reads it, which ships
+# a bundle with missing chunks (every page 500s). Refuse, and build from clean.
+if pgrep -f "next dev" >/dev/null || pgrep -f "next-server" >/dev/null; then
+  echo "Stop the dev server (next dev) before deploying." >&2
+  exit 1
+fi
+rm -rf .next .open-next
 npm run build:cloudflare
+
+# Smoke test the built worker locally before anything is uploaded.
+port=8799
+npx wrangler dev --port "$port" >/tmp/porto-smoke.log 2>&1 &
+smoke_pid=$!
+trap 'kill $smoke_pid 2>/dev/null || true' EXIT
+for _ in $(seq 1 60); do
+  curl -s -o /dev/null "http://localhost:$port/" && break
+  sleep 1
+done
+failed=0
+for path in / /version.json /projects /projects/keypause /books /blog /contact; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$port$path")
+  echo "smoke $code $path"
+  [ "$code" = "200" ] || failed=1
+done
+kill $smoke_pid 2>/dev/null || true
+if [ "$failed" = "1" ]; then
+  echo "Smoke test failed; nothing deployed. Log: /tmp/porto-smoke.log" >&2
+  exit 1
+fi
 
 out=$(npx wrangler versions upload --tag "$commit" --message "$subject" 2>&1 | tee /dev/stderr)
 version_id=$(printf '%s\n' "$out" | grep -oE 'Worker Version ID: [0-9a-f-]+' | awk '{print $4}')
