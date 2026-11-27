@@ -4,11 +4,9 @@ import { HeroSection } from "@/components/hero-section"
 import { CopyEmail } from "@/components/copy-email"
 import { AcademyChip } from "@/components/academy-chip"
 import { MobileContactBar } from "@/components/mobile-contact-bar"
-import { getKeypauseUpvotes, KEYPAUSE } from "@/lib/producthunt"
+import { KEYPAUSE } from "@/lib/producthunt"
 
-export default async function Home() {
-  const upvotes = await getKeypauseUpvotes()
-
+export default function Home() {
   return (
     <div className="pb-16">
       <HeroSection />
@@ -32,37 +30,34 @@ export default async function Home() {
           <Link href="/projects/keypause" className="essay-link text-foreground">
             how I built it
           </Link>
-          .
+          . It&apos;s also on Product Hunt.
         </p>
 
+        {/* Product Hunt's own badge, as they serve it. The sentence above says
+            what it's for. Light and dark versions follow the site theme. */}
         <div className="reveal -mt-1" style={{ animationDelay: "80ms" }}>
           <a
-            href={KEYPAUSE.productHuntUrl}
+            href={`${KEYPAUSE.productHuntUrl}?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-keypause`}
             target="_blank"
             rel="noopener"
-            aria-label={upvotes !== null ? `Keypause on Product Hunt, ${upvotes} upvotes` : "Keypause on Product Hunt"}
-            title={upvotes !== null ? `Keypause on Product Hunt, ${upvotes} upvotes` : "Keypause on Product Hunt"}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-[8px] border border-[#ff6154] bg-white dark:bg-[#1d1d1b] py-[3px] pl-1.5 pr-2.5 font-sans text-[#ff6154] no-underline transition-transform duration-200 hover:scale-[1.04]"
+            className="inline-block transition-transform duration-200 hover:scale-[1.03]"
           >
-            <svg viewBox="0 0 31 31" className="size-[18px] shrink-0" aria-hidden="true">
-              <circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154" />
-              <path
-                fill="#fff"
-                d="M17.43 15.96h-4.34v-4.65h4.34a2.33 2.33 0 1 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34c2.96 0 5.37-2.43 5.37-5.43s-2.4-5.42-5.37-5.42"
-              />
-            </svg>
-            <span className="flex flex-col leading-none">
-              <span className="text-[0.5rem] font-bold uppercase tracking-wide">Featured on</span>
-              <span className="text-[0.9375rem] font-bold tracking-tight">Product Hunt</span>
-            </span>
-            {upvotes !== null && (
-              <span className="flex flex-col items-center leading-none tabular-nums">
-                <svg viewBox="0 0 12 10" className="h-[7px] w-[9px]" aria-hidden="true" fill="currentColor">
-                  <path d="M6 0l6 10H0z" />
-                </svg>
-                <span className="mt-[2px] text-[0.75rem] font-bold">{upvotes}</span>
-              </span>
-            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1304967&theme=light"
+              alt="Keypause on Product Hunt"
+              width={204}
+              height={44}
+              className="block dark:hidden"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1304967&theme=dark"
+              alt="Keypause on Product Hunt"
+              width={204}
+              height={44}
+              className="hidden dark:block"
+            />
           </a>
         </div>
 
@@ -88,13 +83,11 @@ export default async function Home() {
           , where I made{" "}
           <Link href="/projects/tiny-app-baby-heartbeat-listener" className="essay-link text-foreground">Tiny</Link>,{" "}
           <Link href="/projects/telly-bisindo-sign-language-learning" className="essay-link text-foreground">Telly</Link> and{" "}
-          <Link href="/projects/solari-running-companion" className="essay-link text-foreground">Solari</Link>.
-          Before that I worked at Bullion Ecosystem International and Nusantara Beta Studio.{" "}
+          <Link href="/projects/solari-running-companion" className="essay-link text-foreground">Solari</Link>.{" "}
           <Link href="/projects" className="essay-link text-foreground whitespace-nowrap">
             Everything I&apos;ve made →
           </Link>
         </p>
-
       </div>
 
       <div className="reveal phone-row mt-8 md:mt-10 -mx-5 px-5 flex items-start gap-4 overflow-x-auto snap-x snap-mandatory sm:mx-0 sm:px-0 sm:overflow-visible sm:justify-center sm:gap-5" style={{ animationDelay: "160ms" }}>
@@ -135,6 +128,7 @@ export default async function Home() {
           </figure>
         ))}
       </div>
+
 
       <div className="mt-10 space-y-4 leading-[1.75] text-foreground/85 max-w-[38rem]">
         <p id="contact" className="reveal scroll-mt-16" style={{ animationDelay: "200ms" }}>

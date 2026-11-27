@@ -54,7 +54,7 @@ export function MobileContactBar({ email, linkedin }: { email: string; linkedin:
   const shown = pastHero && !contactVisible
 
   return (
-    <div className={`contact-bar sm:hidden${shown ? " is-shown" : ""}`} aria-hidden={!shown}>
+    <div className={`contact-bar sm:hidden ${shown ? "is-shown" : ""}`} aria-hidden={!shown}>
       <button type="button" onClick={copyEmail} className="contact-bar-item" tabIndex={shown ? 0 : -1} aria-live="polite">
         {copied ? "Copied" : "Copy email"}
       </button>

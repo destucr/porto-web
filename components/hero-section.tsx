@@ -9,14 +9,18 @@ export function HeroSection() {
       </p>
       <HeroHeadline
         goals={[
-          { text: "anyone to open it." },
-          { text: "it profitable." },
+          { text: "the first sale." },
+          { text: "it on TikTok's FYP.", logo: { mark: "tiktok", before: "it on " } },
+          { text: "a five-star review." },
+          { text: "#1 on Product Hunt.", logo: { mark: "producthunt", before: "#1 on " } },
           { text: "to $10k MRR." },
+          { text: "into YC.", logo: { mark: "yc", before: "into " } },
           { text: "a million users." },
+          { text: "App of the Year.", logo: { mark: "appstore", before: "" } },
         ]}
       />
       <p className="reveal mt-4 max-w-[38rem] text-[1.125rem] leading-[1.75] text-foreground/85" style={{ animationDelay: "80ms" }}>
-        My day job is{" "}
+        I&apos;m an iOS developer on{" "}
         <Image
           src="/images/tring-icon.webp"
           alt=""
@@ -31,9 +35,9 @@ export function HeroSection() {
           rel="noopener noreferrer"
           className="essay-link text-foreground"
         >
-          Tring!
+          Tring! by Pegadaian
         </a>
-        , the app of Pegadaian, Indonesia&apos;s state-owned gold and pawn company.
+        , Indonesia&apos;s state-owned gold and pawn company.
       </p>
     </section>
   )

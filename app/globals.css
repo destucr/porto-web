@@ -576,6 +576,20 @@
   .goal-ticker-item[data-distance="1"] {
     opacity: 0.22;
   }
+  /* Brand marks inside a goal, sized to the capitals, with a word space after. */
+  .goal-logo {
+    display: inline-block;
+    width: 0.78em;
+    height: 0.78em;
+    margin-right: 0.22em;
+    vertical-align: -0.06em;
+  }
+  .goal-logo-round {
+    border-radius: 50%;
+  }
+  .goal-logo-rounded {
+    border-radius: 22%;
+  }
   .goal-ticker-stack.no-anim,
   .goal-ticker-item.no-anim {
     transition: none;
