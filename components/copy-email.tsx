@@ -5,10 +5,12 @@ import * as React from "react"
 interface CopyEmailProps {
   email: string
   className?: string
+  /** GoatCounter event name for the click */
+  event?: string
 }
 
 // Quiet copy interaction: underlined address, flips to "Copied" on click.
-export function CopyEmail({ email, className }: CopyEmailProps) {
+export function CopyEmail({ email, className, event }: CopyEmailProps) {
   const [copied, setCopied] = React.useState(false)
 
   async function copy() {
@@ -26,6 +28,7 @@ export function CopyEmail({ email, className }: CopyEmailProps) {
     <button
       type="button"
       onClick={copy}
+      data-goatcounter-click={event}
       aria-live="polite"
       className={`essay-link text-foreground underline transition-transform duration-150 active:scale-[0.97] inline-block ${className ?? ""}`}
     >

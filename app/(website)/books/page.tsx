@@ -1,9 +1,11 @@
+import { PageIntro } from "@/components/page-intro"
 import { getBooks } from "@/lib/content"
+import { BookShelf } from "@/components/book-shelf"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Reading",
-  description: "Books that changed how I build software.",
+  description: "The books on Destu Cikal's shelf right now.",
 }
 
 export default async function BooksPage() {
@@ -11,40 +13,10 @@ export default async function BooksPage() {
 
   return (
     <div className="pb-28">
-      <section className="pt-16 md:pt-24 pb-12">
-        <p className="caps mb-5">Reading</p>
-        <h1 className="text-[clamp(2.25rem,6vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.03em]">
-          What I&apos;m reading.
-        </h1>
-        <p className="lede mt-7 max-w-[34rem]">
-          A short shelf.
-        </p>
-      </section>
+      <PageIntro label="Reading" title="The books on my shelf right now." />
 
-      <section className="pb-4">
-        <ul className="divide-y divide-border border-y border-border">
-          {books.map((book) => (
-            <li key={book.title} className="py-6">
-              <p className="text-[1.125rem] tracking-tight">{book.title}</p>
-              <p className="meta mt-1.5">
-                {book.author}
-                {book.amazonUrl && (
-                  <>
-                    {"  ·  "}
-                    <a
-                      href={book.amazonUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="essay-link"
-                    >
-                      Find it
-                    </a>
-                  </>
-                )}
-              </p>
-            </li>
-          ))}
-        </ul>
+      <section aria-label="Books">
+        <BookShelf books={books} />
       </section>
     </div>
   )

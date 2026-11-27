@@ -34,8 +34,27 @@ interface Project {
 
 export interface Book {
   title: string;
+  /** the title as people say it, for captions */
+  shortTitle: string;
   author: string;
   coverImage: string;
+  /** cover width / height */
+  coverRatio: number;
+  /** what the spine shows, in the book's own colours and type */
+  spine: {
+    title: string;
+    author: string;
+    background: string;
+    ink: string;
+    /** a word set in highlightInk, as on the cover */
+    highlight?: string;
+    highlightInk?: string;
+    upper?: boolean;
+    serif?: boolean;
+  };
+  /** printed height in inches and page count, for the book's size on the shelf */
+  heightIn: number;
+  pages: number;
   amazonUrl?: string;
 }
 

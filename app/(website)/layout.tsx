@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { GoatCounterAnalytics } from "@/components/goat-counter";
 
 export default function WebsiteLayout({
   children,
@@ -13,6 +14,7 @@ export default function WebsiteLayout({
         <div className="wrap">{children}</div>
       </main>
       <SiteFooter />
+      <GoatCounterAnalytics />
     </div>
   );
 }

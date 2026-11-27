@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/page-intro"
 import Link from "next/link"
 import { Metadata } from "next"
 import { getPosts } from "@/lib/content"
@@ -16,16 +17,9 @@ export default async function BlogPage() {
 
   return (
     <div className="pb-28">
-      <section className="pt-16 md:pt-24 pb-12">
-        <p className="caps mb-5">Writing</p>
-        <h1 className="text-[clamp(2.25rem,6vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.03em]">
-          Notes.
-        </h1>
-        <p className="lede mt-7 max-w-[34rem]">
-          Written when I have something to say. Usually after something breaks and I finally
-          understand why.
-        </p>
-      </section>
+      <PageIntro label="Writing" title={"Notes."}>
+        Written when I have something to say. Usually after something breaks and I finally understand why.
+      </PageIntro>
 
       <section className="pb-4">
         {blogPosts.length === 0 ? (
@@ -46,6 +40,7 @@ export default async function BlogPage() {
                 </p>
                 <Link
                   href={`/blog/${post.slug}`}
+                  data-goatcounter-click={`writing-${post.slug}`}
                   className="index-link text-[1.375rem] font-medium tracking-tight text-foreground"
                 >
                   {post.title}

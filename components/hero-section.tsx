@@ -33,6 +33,7 @@ export function HeroSection() {
           href="https://apps.apple.com/us/app/tring-by-pegadaian/id1350501409"
           target="_blank"
           rel="noopener noreferrer"
+          data-goatcounter-click="tring-appstore"
           className="essay-link text-foreground"
         >
           Tring! by Pegadaian

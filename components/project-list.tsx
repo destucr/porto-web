@@ -25,6 +25,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
         <li key={project.id}>
           <Link
             href={`/projects/${project.slug}`}
+            data-goatcounter-click={`work-${project.slug}`}
             className="group flex items-baseline gap-4 py-6"
           >
             <span className="meta tnum shrink-0 tabular-nums">

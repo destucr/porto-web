@@ -16,6 +16,7 @@ export function SiteFooter() {
             <li key={link.label}>
               <a
                 href={link.href}
+                data-goatcounter-click={`footer-${link.label.toLowerCase()}`}
                 {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="inline-block px-2 py-2 transition-colors hover:text-foreground focus-visible:text-foreground"
               >

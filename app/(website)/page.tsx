@@ -23,11 +23,11 @@ export default function Home() {
             unoptimized
           />
           <span className="text-foreground">Keypause</span>, a free Mac app that turns every key off while you clean the keyboard.{" "}
-          <a href={KEYPAUSE.websiteUrl} className="essay-link text-foreground">
+          <a href={KEYPAUSE.websiteUrl} data-goatcounter-click="keypause-download" className="essay-link text-foreground">
             Download it for Mac
           </a>
           , or read{" "}
-          <Link href="/projects/keypause" className="essay-link text-foreground">
+          <Link href="/projects/keypause" data-goatcounter-click="keypause-how-built" className="essay-link text-foreground">
             how I built it
           </Link>
           . It&apos;s also on Product Hunt.
@@ -40,6 +40,7 @@ export default function Home() {
             href={`${KEYPAUSE.productHuntUrl}?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-keypause`}
             target="_blank"
             rel="noopener"
+            data-goatcounter-click="keypause-producthunt"
             className="inline-block transition-transform duration-200 hover:scale-[1.03]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,7 +72,7 @@ export default function Home() {
             className="inline-block size-5 rounded-[5px] border border-border align-[-3px] mr-1"
             unoptimized
           />
-          <a href="https://urai.destucikal.site" className="essay-link text-foreground">
+          <a href="https://urai.destucikal.site" data-goatcounter-click="urai" className="essay-link text-foreground">
             Urai
           </a>
           , a place to share what you learn from programming books. The iPhone beta opens soon.
@@ -81,10 +82,10 @@ export default function Home() {
           I learned to build apps at the{" "}
           <AcademyChip />
           , where I made{" "}
-          <Link href="/projects/tiny-app-baby-heartbeat-listener" className="essay-link text-foreground">Tiny</Link>,{" "}
-          <Link href="/projects/telly-bisindo-sign-language-learning" className="essay-link text-foreground">Telly</Link> and{" "}
-          <Link href="/projects/solari-running-companion" className="essay-link text-foreground">Solari</Link>.{" "}
-          <Link href="/projects" className="essay-link text-foreground whitespace-nowrap">
+          <Link href="/projects/tiny-app-baby-heartbeat-listener" data-goatcounter-click="home-tiny" className="essay-link text-foreground">Tiny</Link>,{" "}
+          <Link href="/projects/telly-bisindo-sign-language-learning" data-goatcounter-click="home-telly" className="essay-link text-foreground">Telly</Link> and{" "}
+          <Link href="/projects/solari-running-companion" data-goatcounter-click="home-solari" className="essay-link text-foreground">Solari</Link>.{" "}
+          <Link href="/projects" data-goatcounter-click="everything-ive-made" className="essay-link text-foreground whitespace-nowrap">
             Everything I&apos;ve made →
           </Link>
         </p>
@@ -100,6 +101,7 @@ export default function Home() {
             <Link
               href={`/projects/${app.slug}`}
               aria-label={`${app.name} case study`}
+              data-goatcounter-click={`home-screenshot-${app.name.toLowerCase()}`}
               className="block transition-transform duration-300 ease-out hover:scale-[1.03]"
             >
               {/* The corner radius scales with the frame (14% of its width, as on an
@@ -133,11 +135,12 @@ export default function Home() {
       <div className="mt-10 space-y-4 leading-[1.75] text-foreground/85 max-w-[38rem]">
         <p id="contact" className="reveal scroll-mt-16" style={{ animationDelay: "200ms" }}>
           I&apos;m open to freelance work or a new full time role. Write to me at{" "}
-          <CopyEmail email="destucr@gmail.com" />, or message me on{" "}
+          <CopyEmail email="destucr@gmail.com" event="contact-copy-email" />, or message me on{" "}
           <Link
             href="https://linkedin.com/in/destucikal"
             target="_blank"
             rel="noopener noreferrer"
+            data-goatcounter-click="contact-linkedin"
             className="essay-link text-foreground"
           >
             LinkedIn

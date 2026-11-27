@@ -167,7 +167,7 @@ export default async function ProjectPage({ params }: PageProps) {
         {slug === KEYPAUSE.slug && (
           <p className="meta tnum mt-6">
             Free for Mac.{" "}
-            <a href={KEYPAUSE.websiteUrl} className="essay-link">
+            <a href={KEYPAUSE.websiteUrl} data-goatcounter-click="case-keypause-download" className="essay-link">
               Download Keypause
             </a>
             {"  ·  "}Featured on{" "}
@@ -175,6 +175,7 @@ export default async function ProjectPage({ params }: PageProps) {
               href={KEYPAUSE.productHuntUrl}
               target="_blank"
               rel="noopener"
+              data-goatcounter-click="case-keypause-producthunt"
               className="essay-link"
             >
               Product Hunt
@@ -189,6 +190,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-goatcounter-click={`case-code-${slug}`}
                   className="essay-link"
                 >
                   Code
@@ -201,6 +203,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 href={project.appStoreUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-goatcounter-click={`case-appstore-${slug}`}
                 className="essay-link"
               >
                 Visit

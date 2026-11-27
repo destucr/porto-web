@@ -55,7 +55,7 @@ export function MobileContactBar({ email, linkedin }: { email: string; linkedin:
 
   return (
     <div className={`contact-bar sm:hidden ${shown ? "is-shown" : ""}`} aria-hidden={!shown}>
-      <button type="button" onClick={copyEmail} className="contact-bar-item" tabIndex={shown ? 0 : -1} aria-live="polite">
+      <button type="button" onClick={copyEmail} data-goatcounter-click="bar-copy-email" className="contact-bar-item" tabIndex={shown ? 0 : -1} aria-live="polite">
         {copied ? "Copied" : "Copy email"}
       </button>
       <span className="contact-bar-divider" aria-hidden="true" />
@@ -63,6 +63,7 @@ export function MobileContactBar({ email, linkedin }: { email: string; linkedin:
         href={linkedin}
         target="_blank"
         rel="noopener noreferrer"
+        data-goatcounter-click="bar-linkedin"
         className="contact-bar-item"
         tabIndex={shown ? 0 : -1}
       >
