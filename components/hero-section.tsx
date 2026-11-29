@@ -20,7 +20,7 @@ export function HeroSection() {
         ]}
       />
       <p className="reveal mt-4 max-w-[38rem] text-[1.125rem] leading-[1.75] text-foreground/85" style={{ animationDelay: "80ms" }}>
-        I&apos;m an iOS developer on{" "}
+        I&apos;m an iOS developer working on{" "}
         <Image
           src="/images/tring-icon.webp"
           alt=""
@@ -38,7 +38,7 @@ export function HeroSection() {
         >
           Tring! by Pegadaian
         </a>
-        , Indonesia&apos;s state-owned gold and pawn company.
+        , a financial services app that brings Pegadaian&apos;s gold investment, pawn, and financing services to mobile.
       </p>
     </section>
   )
