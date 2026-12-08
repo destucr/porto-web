@@ -57,20 +57,20 @@
 
 @layer base {
   :root {
-    --background: #faf8f4;
+    --background: #ffffff;
     --foreground: #1b1a17;
     --card: #ffffff;
     --card-foreground: #1b1a17;
     --primary: #1b1a17;
-    --primary-foreground: #faf8f4;
-    --secondary: #f1eee7;
+    --primary-foreground: #ffffff;
+    --secondary: #f4f4f5;
     --secondary-foreground: #1b1a17;
-    --muted: #f1eee7;
-    --muted-foreground: #77736a;
+    --muted: #f4f4f5;
+    --muted-foreground: #6e6e73;
     --accent: #e8a33d;
     --accent-foreground: #1b1a17;
-    --border: #e7e2d8;
-    --input: #e7e2d8;
+    --border: #e5e5ea;
+    --input: #e5e5ea;
     --ring: #1b1a17;
     --radius: 0.375rem;
   }
@@ -127,12 +127,16 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: #b4d7ff;
+    color: var(--foreground);
+  }
+
+  .dark ::selection {
+    background: color-mix(in srgb, var(--foreground) 22%, transparent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -1039,3 +1043,182 @@
     }
   }
 }
+
+/* "Read this page with Linely". A veil fades every line but one, with soft
+   edges, and a glass capsule (Linely's own focus lens) glides over that line.
+   A small bar at the bottom holds the controls. */
+@property --lt { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --lb { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.linely-veil {
+  --edge: 10px;
+  position: absolute;
+  inset: -12px -20px;
+  pointer-events: none;
+  z-index: 2;
+  background: var(--background);
+  opacity: 0;
+  transition: opacity 600ms cubic-bezier(.32,.72,0,1), --lt 700ms cubic-bezier(.32,.72,0,1), --lb 700ms cubic-bezier(.32,.72,0,1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--lt) + 12px - var(--edge)), transparent calc(var(--lt) + 12px), transparent calc(var(--lb) + 12px), #000 calc(var(--lb) + 12px + var(--edge)));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--lt) + 12px - var(--edge)), transparent calc(var(--lt) + 12px), transparent calc(var(--lb) + 12px), #000 calc(var(--lb) + 12px + var(--edge)));
+}
+.linely-ready .linely-veil { opacity: 0.84; }
+.linely-on:not(.linely-ready) .linely-veil { transition-duration: 450ms; }
+.linely-pill {
+  /* behind the text, inside the clear band of the veil, so nothing covers it */
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 7%, transparent);
+  opacity: 0;
+  transition: opacity 500ms ease, transform 700ms cubic-bezier(.32,.72,0,1), width 700ms cubic-bezier(.32,.72,0,1), height 700ms cubic-bezier(.32,.72,0,1);
+}
+.linely-ready .linely-pill { opacity: 1; }
+/* The trigger: a small pill in the sentence with a tiny Linely inside it. */
+.linely-try {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 1px;
+  padding: 3px 12px 3px 10px;
+  border-radius: 999px;
+  font-size: .9375em;
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--foreground);
+  font-weight: 500;
+  line-height: 1.35;
+  vertical-align: baseline;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(.32,.72,0,1), background-color 200ms ease, box-shadow 200ms ease;
+}
+.linely-try:hover { background: color-mix(in srgb, var(--foreground) 9%, var(--background)); }
+.linely-try:active { transform: scale(.96); }
+.linely-try[aria-pressed="true"] { background: var(--foreground); color: var(--background); box-shadow: none; }
+.linely-try-mark { display: grid; gap: 2px; width: 13px; margin-right: 8px; }
+.linely-try-mark i {
+  display: block;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .25;
+  animation: linely-try-line 3.6s cubic-bezier(.32,.72,0,1) infinite;
+}
+.linely-try-mark i:nth-child(1) { width: 100%; }
+.linely-try-mark i:nth-child(2) { width: 75%; animation-delay: 1.2s; }
+.linely-try-mark i:nth-child(3) { width: 90%; animation-delay: 2.4s; }
+@keyframes linely-try-line {
+  0%, 100% { opacity: .25; }
+  8%, 30% { opacity: 1; }
+  40% { opacity: .25; }
+}
+.linely-try[aria-pressed="true"] .linely-try-mark i { animation-duration: 1.8s; }
+@media (prefers-reduced-motion: reduce) {
+  .linely-try-mark i { animation: none; }
+  .linely-try-mark i:nth-child(2) { opacity: 1; }
+}
+/* The Keypause trigger: the same pill, with a little keycap in it. While the
+   keys are off it goes dark, a light band drains as the seconds run out, and
+   every key pressed lands on the keycap and does nothing. */
+.kp-try {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 1px;
+  padding: 3px 12px 3px 6px;
+  border-radius: 999px;
+  font-size: .9375em;
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--foreground);
+  font-weight: 500;
+  line-height: 1.35;
+  vertical-align: baseline;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 450ms cubic-bezier(.32,.72,0,1), color 450ms cubic-bezier(.32,.72,0,1), box-shadow 450ms ease;
+}
+.kp-try:hover { background: color-mix(in srgb, var(--foreground) 9%, var(--background)); }
+.kp-try { min-width: 12.6em; }
+.kp-try[aria-pressed="true"] { background: var(--foreground); color: var(--background); box-shadow: none; }
+
+.kp-try-time {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--background) 16%, transparent);
+  transform-origin: left;
+  animation: kp-drain linear both, kp-fade 500ms ease both;
+}
+@keyframes kp-fade { from { opacity: 0; } }
+.kp-try .pill-text, .kp-try-left { animation: kp-text 320ms cubic-bezier(.32,.72,0,1) both; }
+@keyframes kp-text { from { opacity: 0; transform: translateY(3px); filter: blur(2px); } }
+@keyframes kp-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.kp-try-cap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 20px;
+  height: 18px;
+  margin-right: 7px;
+  padding: 0 3px;
+  border-radius: 5px;
+  font-size: 10px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent), 0 1.5px 0 color-mix(in srgb, currentColor 45%, transparent);
+  transition: box-shadow 200ms ease;
+}
+.kp-try-left { position: relative; margin-left: auto; padding-left: 8px; opacity: .55; }
+@media (prefers-reduced-motion: reduce) {
+  .kp-try-time, .kp-try .pill-text, .kp-try-left { animation: none; }
+}
+.pill-text { align-self: baseline; }
+.linely-on { cursor: default; }
+.linely-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 10px;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: 0 12px 32px -10px rgba(0,0,0,.35);
+  transform: translateX(-50%);
+  animation: linely-bar-in 500ms cubic-bezier(.32,.72,0,1) both;
+}
+.linely-bar-btn {
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-weight: 500;
+  transition: background-color 150ms ease;
+}
+.linely-bar-btn:hover { background: color-mix(in srgb, var(--background) 14%, transparent); }
+.linely-bar-get { background: var(--background); color: var(--foreground); }
+.linely-bar-get:hover { background: color-mix(in srgb, var(--background) 88%, transparent); }
+.linely-bar-hint { padding: 0 8px; opacity: .55; white-space: nowrap; }
+@media (max-width: 480px) { .linely-bar-hint { display: none; } }
+.linely-bar-out { animation: linely-bar-out 380ms cubic-bezier(.32,.72,0,1) both; }
+@keyframes linely-bar-out {
+  to { opacity: 0; transform: translate(-50%, 10px) scale(.97); }
+}
+@keyframes linely-bar-in {
+  from { opacity: 0; transform: translate(-50%, 12px) scale(.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linely-veil, .linely-pill { transition: none; }
+  .linely-bar { animation: none; }
+}
+

@@ -1,0 +1,35 @@
+---
+title: "Linely: An EPUB Reader for Mac That Keeps Your Line in Focus"
+short: "Linely"
+description: A free EPUB reader for Mac that keeps the line you're reading bright, fades the rest of the page, and moves down at your pace.
+image: /images/linely/linely-thumbnail.webp
+year: "2026"
+tags:
+  - macOS
+  - Swift
+  - SwiftUI
+  - AppKit
+  - WebKit
+githubUrl: ""
+appStoreUrl: https://destucr.github.io/linely/
+videoUrl: /images/linely/linely-demo.mp4
+screenshots:
+  - /images/linely/linely-zone-out.webp
+  - /images/linely/linely-no-setup.webp
+---
+#### What it does
+It's easy to lose your place on a long page of text. Your eyes slip back a line, or you read a paragraph and take none of it in. Linely keeps the line you're on bright and fades every other line. Press Flow and the focus moves down by itself at your reading speed. Click any line to jump to it, or use the arrow keys.
+
+There is nothing to set up. Linely finds the EPUB books already on your Mac in Apple Books, Downloads, iCloud Drive and Calibre. It has four themes (Paper, Sepia, Dusk and Night), keeps track of how much you read each day, and lets you save lines you want to keep.
+
+It is free, with no account and no ads, and your books never leave your Mac. You can try it on [the website](https://destucr.github.io/linely/) with a real book before you download it.
+
+#### How I built it
+- **The focus engine**: Each chapter renders in a WKWebView. A small script, running in its own isolated content world, works out where every visual line sits on the page, so the focus follows the real line breaks at any font size or window width. A bridge passes line changes back to Swift.
+- **My own EPUB stack**: An EPUB is a ZIP of web pages. Linely reads the archive with its own ZIP reader (stored and deflate entries), parses the package with its own XML document model, and repairs broken markup before it renders. There are no third party Swift dependencies.
+- **A library that builds itself**: A scanner looks in the places people keep books, reads each book's title, author and cover, and keeps an index so the library opens instantly the next time.
+- **Clean structure**: MVVM with one composition root. Services sit behind protocols, so the view models are tested with in-memory fakes. The interface is built from an atomic design system (tokens, atoms, molecules, organisms), and a design system catalog inside the app shows every component in every theme.
+- **Two build systems**: The same sources build with Bazel and with Xcode. Releases ship as a DMG on GitHub, and the app checks for updates.
+
+#### Challenges
+Finding "the line" is harder than it sounds. A paragraph in a web view has no idea where it wraps, and the wraps change every time the window is resized or the font changes. The engine has to measure the text as laid out on screen, then keep the focus on the same words after any change. The other hard part was the books themselves. Real EPUB files are often slightly broken, so the reader has to be forgiving and open them anyway.

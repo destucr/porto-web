@@ -7,6 +7,8 @@ export function HeroSection() {
       <p className="reveal meta mb-3" style={{ animationDelay: "0ms" }}>
         Destu Cikal
       </p>
+      {/* the rotating line changes, so Linely mode dims it but does not stop on it */}
+      <div data-linely-skip>
       <HeroHeadline
         goals={[
           { text: "the first sale." },
@@ -19,6 +21,7 @@ export function HeroSection() {
           { text: "App of the Year.", logo: { mark: "appstore", before: "" } },
         ]}
       />
+      </div>
       <p className="reveal mt-4 max-w-[38rem] text-[1.125rem] leading-[1.75] text-foreground/85" style={{ animationDelay: "80ms" }}>
         I&apos;m an iOS developer at{" "}
         <Image

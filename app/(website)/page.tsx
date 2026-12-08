@@ -4,16 +4,33 @@ import { HeroSection } from "@/components/hero-section"
 import { CopyEmail } from "@/components/copy-email"
 import { AcademyChip } from "@/components/academy-chip"
 import { MobileContactBar } from "@/components/mobile-contact-bar"
-import { KEYPAUSE } from "@/lib/producthunt"
+import { TryLinely } from "@/components/try-linely"
+import { TryKeypause } from "@/components/try-keypause"
 
 export default function Home() {
   return (
     <div className="pb-16">
+      <div data-linely-area className="relative isolate">
       <HeroSection />
 
       <div className="mt-4 space-y-4 leading-[1.75] text-foreground/85 max-w-[38rem]">
         <p className="reveal" style={{ animationDelay: "60ms" }}>
-          I just released{" "}
+          I also make free Mac apps.{" "}
+          <Image
+            src="/images/linely-icon.png"
+            alt=""
+            width={20}
+            height={20}
+            className="inline-block size-5 rounded-[5px] border border-border align-[-3px] mr-1"
+            unoptimized
+          />
+          <Link href="/projects/linely" data-goatcounter-click="linely-how-built" className="essay-link text-foreground">
+            Linely
+          </Link>{" "}
+          keeps the line you&apos;re reading in focus and fades the rest. <TryLinely>Read this page with it</TryLinely>
+        </p>
+
+        <p className="reveal" style={{ animationDelay: "80ms" }}>
           <Image
             src="/images/keypause-icon.png"
             alt=""
@@ -22,45 +39,11 @@ export default function Home() {
             className="inline-block size-5 rounded-[5px] border border-border align-[-3px] mr-1"
             unoptimized
           />
-          <span className="text-foreground">Keypause</span>, a free Mac app that turns every key off while you clean the keyboard.{" "}
-          <a href={KEYPAUSE.websiteUrl} data-goatcounter-click="keypause-download" className="essay-link text-foreground">
-            Download it for Mac
-          </a>
-          , or read{" "}
           <Link href="/projects/keypause" data-goatcounter-click="keypause-how-built" className="essay-link text-foreground">
-            how I built it
-          </Link>
-          . It&apos;s also on Product Hunt.
+            Keypause
+          </Link>{" "}
+          turns every key off while you clean the keyboard. <TryKeypause>Switch your keys off</TryKeypause>
         </p>
-
-        {/* Product Hunt's own badge, as they serve it. The sentence above says
-            what it's for. Light and dark versions follow the site theme. */}
-        <div className="reveal -mt-1" style={{ animationDelay: "80ms" }}>
-          <a
-            href={`${KEYPAUSE.productHuntUrl}?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-keypause`}
-            target="_blank"
-            rel="noopener"
-            data-goatcounter-click="keypause-producthunt"
-            className="inline-block transition-transform duration-200 hover:scale-[1.03]"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1304967&theme=light"
-              alt="Keypause on Product Hunt"
-              width={204}
-              height={44}
-              className="block dark:hidden"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1304967&theme=dark"
-              alt="Keypause on Product Hunt"
-              width={204}
-              height={44}
-              className="hidden dark:block"
-            />
-          </a>
-        </div>
 
         <p className="reveal" style={{ animationDelay: "100ms" }}>
           Next is{" "}
@@ -89,6 +72,7 @@ export default function Home() {
             Everything I&apos;ve made →
           </Link>
         </p>
+      </div>
       </div>
 
       <div className="reveal phone-row mt-8 md:mt-10 -mx-5 px-5 flex items-start gap-4 overflow-x-auto snap-x snap-mandatory sm:mx-0 sm:px-0 sm:overflow-visible sm:justify-center sm:gap-5" style={{ animationDelay: "160ms" }}>
