@@ -30,7 +30,7 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 failed=0
-for path in / /version.json /projects /projects/keypause /books /blog /contact; do
+for path in / /version.json /projects /projects/keypause /projects/linely /books /blog /contact; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$port$path")
   echo "smoke $code $path"
   [ "$code" = "200" ] || failed=1
